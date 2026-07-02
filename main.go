@@ -34,6 +34,9 @@ func main() {
 
 	// Serve static files for uploads
 	router.Static("/uploads", "./uploads")
+	router.GET("/health", func(c *gin.Context) {
+		c.JSON(200, gin.H{"status": "ok"})
+	})
 
 	// CORS configuration
 	config := cors.DefaultConfig()

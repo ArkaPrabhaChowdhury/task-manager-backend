@@ -2,10 +2,31 @@
 
 Go API for the Task Manager app. Built with Gin, GORM, and PostgreSQL.
 
+## Render Deploy
+
+This repo includes [render.yaml](/C:/Users/arkop/projects/task-manager/backend/render.yaml:1) for a Blueprint deploy with:
+- one Docker web service
+- one Render Postgres database
+- generated `JWT_SECRET`
+- `DATABASE_URL` wired from the Render database
+
+During the initial Render Blueprint setup, provide:
+
+```bash
+ALLOWED_ORIGINS=https://frontend-hcgzv40ec-arkaprabhachowdhurys-projects.vercel.app
+```
+
+After deploy, copy the backend service URL and set this in the Vercel frontend project:
+
+```bash
+BACKEND_ORIGIN=https://your-render-service.onrender.com
+```
+
 ## Required Environment Variables
 
 ```bash
 PORT=8080
+DATABASE_URL=
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=task_user

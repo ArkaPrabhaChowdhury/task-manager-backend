@@ -14,6 +14,7 @@ import (
 var DB *gorm.DB
 
 func ConnectDB() {
+	databaseURL := os.Getenv("DATABASE_URL")
 	host := os.Getenv("DB_HOST")
 	user := os.Getenv("DB_USER")
 	password := os.Getenv("DB_PASSWORD")
@@ -25,15 +26,18 @@ func ConnectDB() {
 		sslmode = "disable"
 	}
 
-	dsn := fmt.Sprintf(
-		"host=%s user=%s password=%s dbname=%s port=%s sslmode=%s TimeZone=UTC",
-		host,
-		user,
-		password,
-		dbname,
-		port,
-		sslmode,
-	)
+	dsn := databaseURL
+	if dsn == "" {
+		dsn = fmt.Sprintf(
+			"host=%s user=%s password=%s dbname=%s port=%s sslmode=%s TimeZone=UTC",
+			host,
+			user,
+			password,
+			dbname,
+			port,
+			sslmode,
+		)
+	}
 	
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
